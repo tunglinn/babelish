@@ -8,6 +8,8 @@ Open `index.html` in a browser. There is no build step and no server.
 
 - `js/stories.js`: the four stories, in English and Traditional Chinese (all public domain; the Kafka English and every Chinese text were translated for this prototype).
 - `js/lexicon-1.js`, `js/lexicon-2.js`: about 420 words in Mandarin, Japanese, Korean, Spanish, French, German, Portuguese, Russian, Hindi and Arabic, with the reading level each word needs. The file header explains the line format.
+- `js/glossary/<story>.js`: each story's own words that the shared list lacks, about 540 in all, translated in the sense they have in that story. They are looked up first while that story is shown. Levels come from how common the English word is, so native readers get the rare ones (elixir, sobriquet, bayonet).
+- `tools/fill-levels.js`: sets the glossary levels from an English frequency list (`en_50k.txt` from github.com/hermitdave/FrequencyWords, not kept here). Run `node tools/fill-levels.js path/to/en_50k.txt` after adding words.
 - `js/romanize.js`: pinyin to zhuyin, kana to romaji, hangul and Cyrillic to Latin letters.
 - `js/babelish.js`: the engine (tokenize, tag, chunk, reorder by grammar, choose languages, render).
 - `js/grammar-words.js`: the grammar language's own small words (articles, pronouns, prepositions, helper verbs, negation, clause words) for Mandarin, Japanese and Spanish. With "grammar words" on, these replace the English ones and show in dashed boxes.

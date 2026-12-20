@@ -146,7 +146,7 @@
     }
     const levels = {};
     for (const L of B.ORDER) levels[L] = S.include[L] ? S.levels[L] : 0;
-    const { html, stats } = B.render(story.text.en, { page: S.page, grammar: S.grammar, words: S.words, levels, scripts: S.scripts, defs: S.defs });
+    const { html, stats } = B.render(story.text.en, { page: S.page, story: story.id, grammar: S.grammar, words: S.words, levels, scripts: S.scripts, defs: S.defs });
     text.lang = 'en';
     text.innerHTML = html;
     const pct = stats.words ? Math.round((100 * stats.foreign) / stats.words) : 0;

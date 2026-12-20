@@ -34,24 +34,45 @@
     return { text, translit: reading };
   }
 
-  const INDEX = new Map();
-  for (const line of window.LEX_LINES || []) {
-    const f = line.split('|');
-    if (f.length !== 3 + ORDER.length) { console.warn('Bad lexicon line:', line); continue; }
-    const keys = f[0].split(',').map((s) => s.trim());
-    const entry = { id: keys[0].replace('$', ''), pos: f[1], lvl: Number(f[2]), forms: {} };
-    ORDER.forEach((lang, i) => {
-      let v = f[3 + i].trim();
-      if (!v) return;
-      let famous = false;
-      if (v[0] === '!') { famous = true; v = v.slice(1); }
-      entry.forms[lang] = Object.assign(parseForm(lang, v), { famous });
-    });
-    for (const k of keys) {
-      if (!INDEX.has(k)) INDEX.set(k, []);
-      INDEX.get(k).push(entry);
+  function buildIndex(lines) {
+    const index = new Map();
+    for (const line of lines || []) {
+      const f = line.split('|');
+      if (f.length !== 3 + ORDER.length) { console.warn('Bad lexicon line:', line); continue; }
+      const keys = f[0].split(',').map((s) => s.trim());
+      const entry = { id: keys[0].replace('$', ''), pos: f[1], lvl: Number(f[2]), forms: {} };
+      ORDER.forEach((lang, i) => {
+        let v = f[3 + i].trim();
+        if (!v) return;
+        let famous = false;
+        if (v[0] === '!') { famous = true; v = v.slice(1); }
+        entry.forms[lang] = Object.assign(parseForm(lang, v), { famous });
+      });
+      for (const k of keys) {
+        if (!index.has(k)) index.set(k, []);
+        index.get(k).push(entry);
+      }
     }
+    return index;
   }
+  const INDEX = buildIndex(window.LEX_LINES);
+
+  // Per-story glossaries (js/glossary/*.js): looked up first while that story renders,
+  // so a word gets the sense it has in that story.
+  const STORY_INDEX = new Map();
+  let ACTIVE = null;
+  function storyIndex(id) {
+    const lines = (window.STORY_LEX || {})[id];
+    if (!lines) return null;
+    if (!STORY_INDEX.has(id)) STORY_INDEX.set(id, buildIndex(lines));
+    return STORY_INDEX.get(id);
+  }
+  function idxGet(k) {
+    const own = ACTIVE && ACTIVE.get(k);
+    const shared = INDEX.get(k);
+    return own ? (shared ? own.concat(shared) : own) : shared;
+  }
+  function idxHas(k) { return INDEX.has(k) || !!(ACTIVE && ACTIVE.has(k)); }
 
   // ---------------- word lists ----------------
   const set = (s) => new Set(s.split(' '));
@@ -86,7 +107,7 @@
   };
   const IRREGULAR_PARTICIPLE = set('gone been seen known taken given made found told felt left stood sat begun brought held kept fallen heard meant shot thrown grown become forgotten led put let drawn done born had');
 
-  function lexHas(lemma) { return INDEX.has(lemma); }
+  function lexHas(lemma) { return idxHas(lemma); }
 
   // Find the dictionary form of a word. Returns { lemma, infl } where infl is 'past', 'ing', 's' or ''.
   function lemmatize(low) {
@@ -185,7 +206,7 @@
   const POS_TAG = { n: 'N', v: 'V', a: 'ADJ', r: 'ADV', p: 'PRON', d: 'DEM', c: 'CONJ', s: 'SUB', x: 'PREP', m: 'NUM', q: 'NEG', i: 'INTJ', t: 'TITLE' };
 
   function lookup(key, wanted) {
-    const list = INDEX.get(key);
+    const list = idxGet(key);
     if (!list) return null;
     if (wanted) for (const want of wanted) { const e = list.find((x) => x.pos === want); if (e) return e; }
     return list[0];
@@ -197,7 +218,7 @@
     if (!isWord(t)) return false;
     if (t.low === 'not' || t.low === "n't") return true;
     const { lemma, infl } = lemmatize(t.low);
-    const list = INDEX.get(lemma);
+    const list = idxGet(lemma);
     if (list && list.some((e) => e.pos === 'v')) return true;
     return infl === 'past' || infl === 'ing' || IRREGULAR_PARTICIPLE.has(t.low);
   }
@@ -206,7 +227,7 @@
     if (!isWord(t)) return false;
     if (ARTICLES.has(t.low) || POSS_DET.has(t.low) || PRONOUNS.has(t.low) || PREPS.has(t.low) || CONJS.has(t.low) || BE.has(t.low) ||
         SUBS.has(t.low) || FUNCTION_ADV.has(t.low) || t.low === 'not' || t.low === 'never') return false;
-    const list = INDEX.get(lemmatize(t.low).lemma);
+    const list = idxGet(lemmatize(t.low).lemma);
     if (list) return list.some((e) => e.pos === 'n' || e.pos === 'a' || e.pos === 'm');
     return !/^(will|would|can|could|may|might|must|shall|should|do|does|did|have|has|had)$/.test(t.low);
   }
@@ -285,7 +306,7 @@
       const { lemma, infl } = lemmatize(bare);
       t.lemma = lemma;
       t.infl = infl;
-      const list = INDEX.get(lemma);
+      const list = idxGet(lemma);
       const commonNoun = list && prev && prev.tag === 'DET' && list.some((e) => e.pos === 'n');
       if (cap && !t.initial && !commonNoun && !(list && list.some((e) => e.pos === 't'))) { t.tag = 'PROPN'; return; }
       if (list) {
@@ -1040,8 +1061,13 @@
 
   function render(paragraphs, settings) {
     const stats = { words: 0, foreign: 0, particles: 0, byLang: {} };
-    const html = paragraphs.map((p) => renderParagraph(p, settings, stats)).join('\n');
-    return { html, stats };
+    ACTIVE = settings.story ? storyIndex(settings.story) : null;
+    try {
+      const html = paragraphs.map((p) => renderParagraph(p, settings, stats)).join('\n');
+      return { html, stats };
+    } finally {
+      ACTIVE = null;
+    }
   }
 
   window.Babelish = { LANGS, ORDER, GRAMMARS, GRAMMAR_ORDER, render, tokenize, tagSentence, lemmatize, INDEX, display };
