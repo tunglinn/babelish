@@ -114,7 +114,7 @@
   }
 
   // ---------------- tokenizer ----------------
-  const OPENING = set('“ ‘ (');
+  const OPENING = set('“ ‘ ( ¿');
   const CLOSING = set(', . ; : ! ? ” ’ ) …');
   const SENTENCE_END = set('. ! ? …');
 
@@ -382,6 +382,10 @@
         zh: '動詞放最前 · 形容詞放在名詞後 · 省略現在式的 be 動詞 · 所有格放在後面 · 是非問句以「هل」開頭。' } }
   };
   const GRAMMAR_ORDER = ['en', 'zh', 'ja', 'ko', 'hi', 'es', 'fr', 'pt', 'de', 'ru', 'ar'];
+  for (const code of Object.keys(GRAMMARS)) GRAMMARS[code].code = code;
+  GRAMMARS.zh.vg = 'neg-before';
+  GRAMMARS.ja.past = particle('ja', 'た', 'た', { en: '(past)', zh: '（過去）' }, 'ta');
+  Object.assign(GRAMMARS.es, { dropDo: true, qOpen: true, vg: 'neg-before' });
 
   function particleToken(p) { return { type: 'w', tag: 'PART', particle: p, text: p.text }; }
 
@@ -510,11 +514,17 @@
     const aux = vg.toks.filter((t) => t.tag === 'AUX');
     const neg = vg.toks.filter((t) => t.tag === 'NEG');
     if (!main.length && !neg.length) return;
-    vg.toks = style === 'neg-first' ? adv.concat(neg, main, aux) : adv.concat(main, aux, neg);
+    if (style === 'neg-before') vg.toks = neg.concat(adv, aux, main);
+    else vg.toks = style === 'neg-first' ? adv.concat(neg, main, aux) : adv.concat(main, aux, neg);
   }
 
-  function transformSegment(chunks, g) {
+  function transformSegment(chunks, g, opts) {
     if (!chunks.length) return chunks;
+    // remember subject pronouns before anything moves
+    chunks.forEach((c, i) => {
+      const n = chunks[i + 1];
+      if (c.type === 'NP' && c.toks.length === 1 && c.toks[0].tag === 'PRON' && n && n.type === 'VG') c.toks[0].subj = true;
+    });
     chunks.forEach((c) => {
       if (c.type === 'NP') reorderNP(c, g);
       if (c.type === 'PP' && c.np) reorderNP(c.np, g);
@@ -556,7 +566,11 @@
       for (let i = 0; i < chunks.length - 1; i++) {
         const c = chunks[i];
         const n = chunks[i + 1];
-        if (c.type === 'VG' && n.type === 'NP' && n.toks.length === 1 && n.toks[0].tag === 'PRON' && OBJECT_PRON.has(n.toks[0].low) && n.toks[0].low !== 'it') {
+        const p = n.toks && n.toks[0];
+        const ok = n.type === 'NP' && n.toks.length === 1 && p.tag === 'PRON' &&
+          ((OBJECT_PRON.has(p.low) && p.low !== 'it') || (opts.words && CLITIC_EXTRA.has(p.low)));
+        if (c.type === 'VG' && ok) {
+          p.clitic = true;
           chunks.splice(i, 2, n, c);
           i++;
         }
@@ -619,16 +633,197 @@
         }
       }
     }
+    if (g.order !== 'SOV' && g.vg) chunks.forEach((c) => { if (c.type === 'VG') reorderVG(c, g.vg); });
+    // "lo no puede" → "no lo puede"
+    if (g.clitic) {
+      chunks.forEach((c, i) => {
+        const v = chunks[i + 1];
+        if (c.type !== 'NP' || !c.toks[0] || !c.toks[0].clitic || !v || v.type !== 'VG') return;
+        const neg = v.toks.filter((t) => t.tag === 'NEG');
+        if (!neg.length || v.toks[0].tag !== 'NEG') return;
+        v.toks = v.toks.filter((t) => t.tag !== 'NEG');
+        c.toks = neg.concat(c.toks);
+      });
+    }
+    if (opts.words) chunks = applyWords(chunks, g.code);
     return chunks;
   }
 
-  function segmentAndTransform(toks, g) {
+  // ---------------- grammar words ----------------
+  const FUNCTION_TAGS = new Set(['DET', 'POSS', 'DEM', 'PRON', 'PREP', 'AUX', 'NEG', 'CONJ', 'SUB', 'INF', 'POSSM']);
+  const CLITIC_EXTRA = set('it you myself yourself himself herself itself themselves');
+
+  function vgInfo(c, next) {
+    const toks = c.toks;
+    const be = toks.find((t) => t.tag === 'AUX' && (BE.has(t.low) || (t.contr && set('is am are').has(t.full))));
+    const main = toks.find((t) => t.tag === 'V');
+    return {
+      ing: !!(be && main && main.infl === 'ing'),
+      passive: !!(be && main && (main.infl === 'past' || IRREGULAR_PARTICIPLE.has(main.low))),
+      copula: !main,
+      past: !!(main && main.infl === 'past') || toks.some((t) => set('was were did had could').has(t.low)),
+      did: toks.some((t) => t.low === 'did'),
+      would: toks.some((t) => t.low === 'would'),
+      adjNext: !!(next && next.type === 'NP' && next.toks.length && next.toks.every((t) => t.tag === 'ADJ' || t.tag === 'ADV'))
+    };
+  }
+
+  function gramToken(word, orig) { return { type: 'w', tag: 'PART', gram: word, text: word.text, origLow: orig, sp: true }; }
+
+  function resolveWord(table, t, ctx) {
+    const key = t.key || (t.contr ? String(t.full || t.low).toLowerCase() : t.low.replace(/\.$/, ''));
+    if (!Object.prototype.hasOwnProperty.call(table, key)) return undefined;
+    const spec = table[key];
+    return typeof spec === 'function' ? spec(Object.assign({ tok: t, tag: t.tag }, ctx)) : spec;
+  }
+
+  // Swap the small grammar words for the grammar language's own.
+  function applyWords(chunks, code) {
+    const table = window.GRAMMAR_WORDS && window.GRAMMAR_WORDS[code];
+    if (!table) return chunks;
+    chunks.forEach((c, i) => {
+      const base = { prevChunk: chunks[i - 1], nextChunk: chunks[i + 1] };
+      const swap = (t, extra) => {
+        if (!t || t.particle || !FUNCTION_TAGS.has(t.tag)) return null;
+        const spec = resolveWord(table, t, Object.assign({}, base, extra));
+        if (spec === undefined) return null;
+        t.origLow = t.contr ? t.full || t.low : t.low;
+        if (spec === null) { t.drop = true; return null; }
+        if (spec.final) { t.gram = spec.word; t.final = true; return null; }
+        if (spec.pre || spec.post) {
+          if (spec.pre) t.gram = spec.pre; else t.drop = true;
+          return spec.post ? { post: spec.post } : null;
+        }
+        t.gram = spec;
+        return null;
+      };
+      if (c.type === 'NP') {
+        c.toks.forEach((t) => swap(t, { np: c.toks }));
+        swap(c.marker, {});
+      } else if (c.type === 'PP') {
+        const r = swap(c.prep[0], { np: c.np && c.np.toks });
+        c.prep.slice(1).forEach((t) => swap(t, {}));
+        if (r && r.post && !c.np) { c.prep[0].gram = r.post; c.prep[0].drop = false; }
+        if (c.np) c.np.toks.forEach((t) => { if (t.tag === 'PRON') t.inPP = true; });
+        if (c.np) {
+          c.np.toks.forEach((t) => swap(t, { np: c.np.toks }));
+          swap(c.np.marker, {});
+          if (r && r.post) c.np.toks = c.np.toks.concat([gramToken(r.post, c.prep[0].low)]);
+        }
+      } else if (c.type === 'VG') {
+        const vg = vgInfo(c, chunks[i + 1]);
+        c.toks.forEach((t) => swap(t, { vg }));
+      } else {
+        c.toks.forEach((t) => {
+          const r = swap(t, {});
+          if (!r || !r.post) return;
+          if (t.tag === 'SUB' || t.tag === 'CONJ') { const e = gramToken(r.post, t.low); e.final = true; c.toks = c.toks.concat([e]); }
+          else { t.gram = r.post; t.drop = false; }
+        });
+      }
+    });
+    return chunks;
+  }
+
+  // Before reordering: which words sit in a question, and which "since / until / after" start a clause.
+  const CLAUSE_PREP_WORDS = set('since until after');
+  const NP_INNER = new Set(['DET', 'POSS', 'DEM', 'ADJ', 'NUM', 'N', 'PROPN']);
+  function markForWords(sent) {
+    for (let q = 0; q < sent.length; q++) {
+      if (!(sent[q].type === 'p' && sent[q].text === '?')) continue;
+      for (let s = q - 1; s >= 0; s--) {
+        const t = sent[s];
+        if (t.type === 'br' || (t.type === 'p' && (OPENING.has(t.text) || SENTENCE_END.has(t.text) || t.text === ':' || t.text === ';'))) break;
+        t.inQ = true;
+      }
+    }
+    // "there were (no) prisons": the be-word means "exist"; "there" goes, and "no" folds into the verb
+    sent.forEach((t, i) => {
+      const b = sent[i + 1];
+      if (t.low !== 'there' || !b || !(BE.has(b.low) || (b.contr && BE.has(b.full)))) return;
+      t.drop = true;
+      b.exist = true;
+      const n = sent[i + 2];
+      if (n && (n.low === 'no' || n.low === 'not')) { b.existNeg = true; n.existNo = true; if (n.low === 'not') n.drop = true; }
+    });
+    sent.forEach((t, i) => {
+      if (t.tag !== 'PREP' || !CLAUSE_PREP_WORDS.has(t.low)) return;
+      let j = i + 1;
+      if (sent[j] && sent[j].tag === 'PRON') j++;
+      else while (sent[j] && (NP_INNER.has(sent[j].tag) || (sent[j].tag === 'PREP' && sent[j + 1] && NP_INNER.has(sent[j + 1].tag)))) j++;
+      if (j > i + 1 && sent[j] && (sent[j].tag === 'V' || sent[j].tag === 'AUX')) t.tag = 'SUB';
+    });
+  }
+
+  // Japanese: verb + ない → one word (できない, じゃない, られない)
+  const JA_DROP_AFTER = { 'だろう': 'だ', 'かもしれない': 'だ' };
+  const JA_NEG = { 'できる': ['できない', 'dekinai'], 'だ': ['じゃない', 'janai'], 'だった': ['じゃなかった', 'janakatta'],
+    'られる': ['られない', 'rarenai'], 'ている': ['ていない', 'teinai'], 'かもしれない': ['ないかもしれない', 'nai kamoshirenai'] };
+  function joinJapanese(toks) {
+    const out = [];
+    for (let i = 0; i < toks.length; i++) {
+      const t = toks[i];
+      const n = toks[i + 1];
+      if (t.gram && n && n.gram && JA_DROP_AFTER[t.gram.text] === n.gram.text) { out.push(t); i++; continue; }
+      if (t.gram && n && n.gram && n.gram.text === 'ない' && JA_NEG[t.gram.text]) {
+        const [text, romaji] = JA_NEG[t.gram.text];
+        t.gram = Object.assign({}, t.gram, { text, reading: text, romaji });
+        t.origLow = t.origLow + ' ' + n.origLow;
+        out.push(t);
+        i++;
+        continue;
+      }
+      out.push(t);
+    }
+    return out;
+  }
+
+  // Spanish: a + el = al, de + el = del (also "antes de el" → "antes del")
+  function contractSpanish(toks) {
+    const out = [];
+    for (let i = 0; i < toks.length; i++) {
+      const t = toks[i];
+      const n = toks[i + 1];
+      const m = t.gram && n && n.gram && n.gram.text === 'el' && /^(.*?)(?:^|\s)(a|de)$/i.exec(t.gram.text);
+      if (m) {
+        const pre = t.gram.text.slice(0, t.gram.text.length - m[2].length);
+        t.gram = Object.assign({}, t.gram, { text: pre + (m[2].toLowerCase() === 'a' ? 'al' : 'del') });
+        t.origLow = t.origLow + ' ' + n.origLow;
+        out.push(t);
+        i++;
+        continue;
+      }
+      out.push(t);
+    }
+    return out;
+  }
+
+  // "and" between two noun phrases (和 / と) rather than between clauses (然後 / そして)
+  const NOUNY = new Set(['N', 'PROPN', 'PRON']);
+  const NP_START = new Set(['N', 'PROPN', 'PRON', 'DET', 'POSS', 'DEM', 'ADJ', 'NUM']);
+  function joinsNouns(seg, toks, i) {
+    const prev = seg[seg.length - 1];
+    if (!prev || !NOUNY.has(prev.tag) || !toks[i + 1] || !NP_START.has(toks[i + 1].tag)) return false;
+    let j = i + 1;
+    while (toks[j] && NP_START.has(toks[j].tag)) j++;
+    return !(toks[j] && (toks[j].tag === 'V' || toks[j].tag === 'AUX' || toks[j].tag === 'NEG'));
+  }
+
+  function segmentAndTransform(toks, g, opts) {
     // split at punctuation, then before conjunctions and subordinators
     const out = [];
     let seg = [];
-    const flush = () => { if (seg.length) out.push(...flatten(transformSegment(chunk(seg), g))); seg = []; };
-    for (const t of toks) {
+    const flush = () => {
+      if (!seg.length) return;
+      const flat = flatten(transformSegment(chunk(seg), g, opts)).filter((t) => !t.drop);
+      // clause words that close the clause (Japanese から, 時; Mandarin 的時候) go last
+      out.push(...flat.filter((t) => !t.final), ...flat.filter((t) => t.final));
+      seg = [];
+    };
+    for (let i = 0; i < toks.length; i++) {
+      const t = toks[i];
       if (t.tag === 'P' || t.tag === 'BR') { flush(); out.push(t); continue; }
+      if (t.tag === 'CONJ' && t.low === 'and') t.joinsNouns = joinsNouns(seg, toks, i);
       if ((t.tag === 'CONJ' || t.tag === 'SUB') && seg.length) flush();
       seg.push(t);
     }
@@ -637,7 +832,7 @@
   }
 
   function applyQuestions(toks, g) {
-    if (!g.qEnd && !g.qStart && !g.dropDo) return toks;
+    if (!g.qEnd && !g.qStart && !g.dropDo && !g.qOpen) return toks;
     const out = toks.slice();
     for (let q = 0; q < out.length; q++) {
       if (!(out[q].type === 'p' && out[q].text === '?')) continue;
@@ -652,6 +847,7 @@
         if (k >= 0) { out.splice(out.indexOf(words[k]), 1); q--; }
       }
       if (hasWh && g.qSkipWh) continue;
+      if (g.qOpen) { out.splice(s, 0, { type: 'p', text: '¿', sp: true }); q++; }
       if (g.qEnd) { out.splice(q, 0, particleToken(g.qEnd)); q++; }
       else if (g.qStart) { out.splice(s, 0, particleToken(g.qStart)); q++; }
     }
@@ -742,15 +938,21 @@
 
   function langOf(t, s) {
     if (t.particle) return t.particle.lang;
+    if (t.gram) return t.gram.lang;
     return t.entry ? chooseLang(t.entry, s.levels) : null;
   }
 
   function renderWord(t, s, stats, lang, cap) {
     let form;
     let def;
+    const grammarWord = !!(t.particle || t.gram);
     if (t.particle) {
       form = particleForm(t.particle);
       def = t.particle.def[s.page] || t.particle.def.en;
+      stats.particles++;
+    } else if (t.gram) {
+      form = particleForm(t.gram);
+      def = t.origLow;
       stats.particles++;
     } else if (lang) {
       form = t.entry.forms[lang];
@@ -769,10 +971,10 @@
     const showDef = s.defs !== 'off' && !(s.page === 'zh' && lang === 'zh') && def;
     const dir = lang === 'ar' ? ' dir="rtl"' : '';
     if (showDef && s.defs === 'under') {
-      return `<span class="w l-${lang} under"${dir}><span class="t">${word}</span><span class="d">${esc(def)}</span></span>`;
+      return `<span class="w${grammarWord ? ' g' : ''} l-${lang} under"${dir}><span class="t">${word}</span><span class="d">${esc(def)}</span></span>`;
     }
     const attr = showDef ? ` data-def="${esc(def)}" tabindex="0"` : '';
-    return `<span class="w l-${lang}"${dir}${attr}>${word}</span>`;
+    return `<span class="w${grammarWord ? ' g' : ''} l-${lang}"${dir}${attr}>${word}</span>`;
   }
 
   function renderTokens(toks, s, stats) {
@@ -819,14 +1021,21 @@
     if (/^(\*\s*){3}$/.test(text.trim())) return '<p class="break">* * *</p>';
     const toks = tokenize(text);
     const g = GRAMMARS[s.grammar] || GRAMMARS.en;
-    let out = [];
-    for (const sent of splitSentences(toks)) {
+    const opts = { words: !!s.words && !!(window.GRAMMAR_WORDS || {})[g.code] };
+    let html = '';
+    splitSentences(toks).forEach((sent, i) => {
+      // the English sentence, kept for "tap to see the original"
+      const orig = sent.map((t, j) => (t.type === 'br' ? '' : (j && t.sp ? ' ' : '') + t.text)).join('');
       tagSentence(sent);
-      const moved = s.grammar === 'en' ? sent : applyQuestions(segmentAndTransform(sent, g), g);
-      out = out.concat(moved);
-    }
+      if (opts.words) markForWords(sent);
+      let moved = s.grammar === 'en' ? sent : applyQuestions(segmentAndTransform(sent, g, opts), g);
+      if (opts.words && g.code === 'es') moved = contractSpanish(moved);
+      if (opts.words && g.code === 'ja') moved = joinJapanese(moved);
+      if (i && sent[0].sp) html += ' ';
+      html += `<span class="s">${renderTokens(moved, s, stats)}</span><span class="orig" lang="en" hidden>${esc(orig)}</span>`;
+    });
     const cls = text.includes('\n') ? ' class="verse"' : '';
-    return `<p${cls}>${renderTokens(out, s, stats)}</p>`;
+    return `<p${cls}>${html}</p>`;
   }
 
   function render(paragraphs, settings) {

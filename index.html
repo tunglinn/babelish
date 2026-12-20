@@ -36,6 +36,8 @@
       <label class="field"><span data-t="grammar"></span> <select id="grammar"></select></label>
       <label class="field"><span data-t="defs"></span> <select id="defs"></select></label>
     </div>
+    <label class="check"><input type="checkbox" id="words"> <span data-t="words"></span></label>
+    <p id="words-note" class="muted"></p>
     <p id="grammar-note" class="muted"></p>
     <div class="table-wrap">
       <table>
@@ -51,6 +53,7 @@
     <h2 id="title"></h2>
     <p class="muted"><span id="byline"></span> · <span id="note"></span></p>
     <p id="stats" class="muted"></p>
+    <p id="tap-hint" class="muted" data-t="tapHint" hidden></p>
     <div id="text" class="text"></div>
   </article>
 </main>
@@ -58,6 +61,7 @@
 <script src="js/romanize.js"></script>
 <script src="js/lexicon-1.js"></script>
 <script src="js/lexicon-2.js"></script>
+<script src="js/grammar-words.js"></script>
 <script src="js/babelish.js"></script>
 <script src="js/stories.js"></script>
 <script src="js/i18n.js"></script>

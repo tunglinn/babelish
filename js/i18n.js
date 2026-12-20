@@ -28,7 +28,11 @@ window.I18N = {
     simp: 'Simplified',
     stats: '{f} of {t} words come from other languages',
     baseNote: 'Babelish is built on the English text. Higher levels pull in more words from that language.',
-    upload: 'Your own articles: coming later.'
+    upload: 'Your own articles: coming later.',
+    words: 'Grammar words (the, of, in, is, not…) from the grammar language too',
+    wordsOn: 'Boxed words are grammar words. Other words still come from the languages you read.',
+    wordsNone: 'Grammar words for this language are coming later.',
+    tapHint: 'Tap a sentence to see the English.'
   },
   zh: {
     tagline: '用所有語言同時讀一個故事。',
@@ -58,6 +62,10 @@ window.I18N = {
     simp: '簡體',
     stats: '{t} 個字中有 {f} 個來自其他語言',
     baseNote: 'Babelish 以英文原文為底。程度越高，就會換進越多該語言的字。',
-    upload: '上傳自己的文章：之後推出。'
+    upload: '上傳自己的文章：之後推出。',
+    words: '虛詞（冠詞、介詞、助動詞、否定詞…）也用該文法的語言',
+    wordsOn: '有框的是虛詞。其他字仍來自你選的語言。',
+    wordsNone: '這個語言的虛詞之後推出。',
+    tapHint: '點一下句子即可看英文原文。'
   }
 };

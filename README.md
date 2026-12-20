@@ -10,6 +10,7 @@ Open `index.html` in a browser. There is no build step and no server.
 - `js/lexicon-1.js`, `js/lexicon-2.js`: about 420 words in Mandarin, Japanese, Korean, Spanish, French, German, Portuguese, Russian, Hindi and Arabic, with the reading level each word needs. The file header explains the line format.
 - `js/romanize.js`: pinyin to zhuyin, kana to romaji, hangul and Cyrillic to Latin letters.
 - `js/babelish.js`: the engine (tokenize, tag, chunk, reorder by grammar, choose languages, render).
+- `js/grammar-words.js`: the grammar language's own small words (articles, pronouns, prepositions, helper verbs, negation, clause words) for Mandarin, Japanese and Spanish. With "grammar words" on, these replace the English ones and show in dashed boxes.
 - `js/i18n.js`: page text in English and Traditional Chinese.
 - `js/app.js`: the settings form; settings are saved in localStorage.
 

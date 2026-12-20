@@ -19,6 +19,7 @@
       mode: 'original',
       grammar: 'en',
       defs: 'hover',
+      words: true,
       levels: { zh: page === 'zh' ? 5 : 2, ja: 2, ko: 1, es: 2, fr: 1, de: 1, pt: 1, ru: 1, hi: 1, ar: 1 },
       include: Object.fromEntries(B.ORDER.map((l) => [l, true])),
       scripts: { zhChars: 'trad', zh: page === 'zh' ? 'none' : 'pinyin', ja: 'romaji', ko: 'rom', ru: 'rom', hi: 'rom', ar: 'rom' }
@@ -69,6 +70,8 @@
     const grammar = $('grammar');
     grammar.replaceChildren(...B.GRAMMAR_ORDER.map((g) => option(g, B.GRAMMARS[g].label[S.page], g === S.grammar)));
 
+    $('words').checked = S.words;
+
     const defs = $('defs');
     defs.replaceChildren(option('off', t('defsOff'), S.defs === 'off'), option('hover', t('defsHover'), S.defs === 'hover'), option('under', t('defsUnder'), S.defs === 'under'));
 
@@ -118,6 +121,10 @@
     const story = window.STORIES.find((s) => s.id === S.story) || window.STORIES[0];
     $('settings').hidden = S.mode !== 'babelish';
     $('grammar-note').textContent = B.GRAMMARS[S.grammar].note[S.page];
+    const hasWords = !!(window.GRAMMAR_WORDS || {})[S.grammar];
+    $('words').disabled = S.grammar === 'en' || !hasWords;
+    $('words-note').textContent = S.grammar === 'en' ? '' : !hasWords ? t('wordsNone') : S.words ? t('wordsOn') : '';
+    $('tap-hint').hidden = S.mode !== 'babelish';
     $('title').textContent = story.title[S.page];
     $('byline').textContent = `${story.author[S.page]}, ${story.year}`;
     $('note').textContent = story.note[S.page];
@@ -139,7 +146,7 @@
     }
     const levels = {};
     for (const L of B.ORDER) levels[L] = S.include[L] ? S.levels[L] : 0;
-    const { html, stats } = B.render(story.text.en, { page: S.page, grammar: S.grammar, levels, scripts: S.scripts, defs: S.defs });
+    const { html, stats } = B.render(story.text.en, { page: S.page, grammar: S.grammar, words: S.words, levels, scripts: S.scripts, defs: S.defs });
     text.lang = 'en';
     text.innerHTML = html;
     const pct = stats.words ? Math.round((100 * stats.foreign) / stats.words) : 0;
@@ -160,6 +167,14 @@
   document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', () => { S.mode = r.value; update(); }));
   $('grammar').addEventListener('change', (e) => { S.grammar = e.target.value; update(); });
   $('defs').addEventListener('change', (e) => { S.defs = e.target.value; update(); });
+  $('words').addEventListener('change', (e) => { S.words = e.target.checked; update(); });
+  // tap a sentence to show the English under it (tapping a word with a meaning shows the meaning instead)
+  $('text').addEventListener('click', (e) => {
+    const s = e.target.closest('.s');
+    if (!s || (S.defs === 'hover' && e.target.closest('.w[data-def]'))) return;
+    const orig = s.nextElementSibling;
+    if (orig && orig.classList.contains('orig')) { orig.hidden = !orig.hidden; s.classList.toggle('open', !orig.hidden); }
+  });
 
   buildStatic();
   update();

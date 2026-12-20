@@ -55,3 +55,13 @@ td input[type=checkbox] { width: 18px; height: 18px; }
 .w.under { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; line-height: 1.4; border-bottom: 0; }
 .w.under .t { border-bottom: 2px solid; border-color: inherit; }
 .w.under .d { font-size: 11px; color: #5c5c5c; }
+/* grammar words from the grammar language: boxed instead of underlined */
+.w.g { border: 1px dashed; border-radius: 3px; padding: 0 2px; }
+.w.g.under { border: 0; }
+.w.g.under .t { border: 1px dashed; border-color: inherit; border-radius: 3px; padding: 0 2px; }
+.check { display: flex; gap: 6px; align-items: center; margin-top: 10px; font-size: 15px; }
+/* tap a sentence for the English */
+.text .s { cursor: pointer; }
+.text .s.open { background: #fff6d6; }
+.text .orig[hidden] { display: none; }
+.text .orig { display: block; margin: 2px 0 6px; padding: 2px 8px; border-left: 3px solid #e0c060; background: #fffbea; color: #444; font-size: 15px; line-height: 1.5; }
