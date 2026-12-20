@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Devanagari", "Noto Sans Arabic", sans-serif;
+  color: #1d1d1d;
+  background: #fafafa;
+}
+header, main { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 20px; }
+h1 { margin: 0; font-size: 28px; }
+h2 { margin: 0 0 4px; }
+.muted { color: #5c5c5c; font-size: 14px; margin: 4px 0; }
+.field { display: inline-flex; flex-direction: column; gap: 2px; font-size: 14px; }
+select { font: inherit; font-size: 15px; padding: 4px; }
+.controls { margin: 16px 0; padding: 12px 14px; background: #fff; border: 1px solid #ddd; border-radius: 6px; }
+.row { display: flex; flex-wrap: wrap; gap: 16px; }
+fieldset.mode { border: 0; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 16px; }
+fieldset.mode legend { font-size: 14px; padding: 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+caption { text-align: left; font-weight: 600; padding: 8px 0 4px; }
+th { text-align: left; font-weight: 500; font-size: 13px; color: #5c5c5c; }
+td, th { padding: 4px 8px 4px 0; vertical-align: middle; }
+td input[type=checkbox] { width: 18px; height: 18px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+
+#reader { margin: 24px 0 60px; }
+.text p { margin: 0 0 1em; line-height: 2.2; }
+.text p.break { text-align: center; color: #888; }
+.text p.verse { padding-left: 1.5em; font-style: italic; }
+.text ruby rt { font-size: 0.62em; color: #555; font-style: normal; }
+
+/* words taken from other languages */
+.w { border-bottom: 2px solid; unicode-bidi: isolate; position: relative; }
+.l-zh { border-color: #c0392b; } .swatch.l-zh { background: #c0392b; }
+.l-ja { border-color: #1f62b3; } .swatch.l-ja { background: #1f62b3; }
+.l-ko { border-color: #0f7d75; } .swatch.l-ko { background: #0f7d75; }
+.l-es { border-color: #d06b00; } .swatch.l-es { background: #d06b00; }
+.l-fr { border-color: #6b4fbb; } .swatch.l-fr { background: #6b4fbb; }
+.l-de { border-color: #2e7d32; } .swatch.l-de { background: #2e7d32; }
+.l-pt { border-color: #8d6e00; } .swatch.l-pt { background: #8d6e00; }
+.l-ru { border-color: #ad1457; } .swatch.l-ru { background: #ad1457; }
+.l-hi { border-color: #e64a19; } .swatch.l-hi { background: #e64a19; }
+.l-ar { border-color: #455a64; } .swatch.l-ar { background: #455a64; }
+
+/* meanings on hover or tap */
+.defs-hover .w[data-def] { cursor: help; }
+.defs-hover .w[data-def]:hover::after,
+.defs-hover .w[data-def]:focus::after {
+  content: attr(data-def);
+  position: absolute; left: 0; bottom: 100%; z-index: 2;
+  white-space: nowrap; padding: 2px 8px; border-radius: 4px;
+  background: #222; color: #fff; font-size: 13px; line-height: 1.6; font-style: normal;
+}
+/* meanings under each word */
+.w.under { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; line-height: 1.4; border-bottom: 0; }
+.w.under .t { border-bottom: 2px solid; border-color: inherit; }
+.w.under .d { font-size: 11px; color: #5c5c5c; }
