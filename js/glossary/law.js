@@ -2,6 +2,11 @@
 // Same line format as js/lexicon-1.js. Levels come from English word frequency (tools/fill-levels.js).
 window.STORY_LEX = window.STORY_LEX || {};
 window.STORY_LEX.law = [
+// phrases and idioms
+"no one else|p|3|再沒有別人/再没有别人:zài méi yǒu bié rén|ほかの誰も:ほかのだれも|다른 누구도|nadie más|personne d'autre|niemand sonst|mais ninguém|никто другой|और कोई नहीं:aur koī nahīṃ|لا أحد غير:lā aḥad ghayr",
+"to one side|r|3|到一旁:dào yì páng|わきへ|옆으로|a un lado|de côté|beiseite|para o lado|в сторону|एक तरफ़:ek taraf|جانبا:jāniban",
+"at one's end|a|4|奄奄一息:yǎn yǎn yì xī|虫の息:むしのいき|숨이 넘어가는|en las últimas|à bout|am Ende|nas últimas|при смерти|अंतिम साँसों पर:antim sāṃsoṃ par|يحتضر:yaḥtaḍir",
+"come to know,comes to know,came to know|v|3|認識/认识:rèn shi|知るようになる:しるようになる|알게 되다|llegar a conocer|apprendre à connaître|kennenlernen|chegar a conhecer|узнать|जान लेना:jān lenā|تعرّف:taʿarrafa",
 "allow|v|2|允許/允许:yǔn xǔ|許す:ゆるす|허락하다|permitir|permettre|erlauben|permitir|позволить|अनुमति देना:anumati denā|سمح:samaḥa",
 "already|r|2|已經/已经:yǐ jīng|もう|이미|ya|déjà|schon|já|уже|पहले ही:pahle hī|بالفعل:bil-fiʿl",
 "attempt|n|3|嘗試/尝试:cháng shì|試み:こころみ|시도|intento|tentative|Versuch|tentativa|попытка|कोशिश:koshish|محاولة:muḥāwala",

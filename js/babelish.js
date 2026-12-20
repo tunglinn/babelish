@@ -74,6 +74,66 @@
   }
   function idxHas(k) { return INDEX.has(k) || !!(ACTIVE && ACTIVE.has(k)); }
 
+  // ---------------- phrases ----------------
+  // A key with a space ("at last", "for heaven's sake") is a phrase. Before tagging, a run of words
+  // that matches one becomes a single word carrying the phrase's entry.
+  // "one's" in a key matches any possessive (under one's breath = under her breath);
+  // the last word may take a plural -s (gas chamber = gas chambers).
+  const ONES = "\u0000one's";
+  const POSSESSIVES = new Set(['my', 'your', 'his', 'her', 'its', 'our', 'their']);
+  const PHRASE_TABLES = new WeakMap();
+  function phraseTable(index) {
+    if (!index) return null;
+    if (PHRASE_TABLES.has(index)) return PHRASE_TABLES.get(index);
+    const table = new Map();
+    for (const [key, entries] of index) {
+      if (!key.includes(' ')) continue;
+      const lows = tokenize(key).filter((t) => t.type === 'w').map((t) => t.low);
+      const seq = [];
+      for (let i = 0; i < lows.length; i++) {
+        if (lows[i] === 'one' && lows[i + 1] === "'s") { seq.push(ONES); i++; } else seq.push(lows[i]);
+      }
+      if (!table.has(seq[0])) table.set(seq[0], []);
+      table.get(seq[0]).push({ seq, key, entry: entries[0] });
+    }
+    for (const list of table.values()) list.sort((a, b) => b.seq.length - a.seq.length);
+    PHRASE_TABLES.set(index, table);
+    return table;
+  }
+  function phraseMatches(sent, i, seq) {
+    if (i + seq.length > sent.length) return false;
+    return seq.every((w, j) => {
+      const t = sent[i + j];
+      if (!t || t.type !== 'w') return false;
+      if (w === ONES) return POSSESSIVES.has(t.low);
+      if (t.low === w) return true;
+      return j === seq.length - 1 && (t.low === w + 's' || t.low === w + 'es');
+    });
+  }
+  function mergePhrases(sent) {
+    const tables = [phraseTable(ACTIVE), phraseTable(INDEX)].filter(Boolean);
+    const out = [];
+    for (let i = 0; i < sent.length; i++) {
+      const t = sent[i];
+      let hit = null;
+      if (t.type === 'w') {
+        for (const table of tables) {
+          for (const c of table.get(t.low) || []) {
+            if ((!hit || c.seq.length > hit.seq.length) && phraseMatches(sent, i, c.seq)) hit = c;
+          }
+        }
+      }
+      if (!hit) { out.push(t); continue; }
+      const span = sent.slice(i, i + hit.seq.length);
+      out.push({
+        type: 'w', id: t.id, sp: t.sp, phrase: true, entry: hit.entry, low: hit.key, lemma: hit.key,
+        text: span.map((x, j) => (j && x.sp ? ' ' : '') + x.text).join('')
+      });
+      i += hit.seq.length - 1;
+    }
+    return out;
+  }
+
   // ---------------- word lists ----------------
   const set = (s) => new Set(s.split(' '));
   const ARTICLES = set('the a an');
@@ -247,6 +307,7 @@
       initial = false;
       const cap = /^[A-Z]/.test(t.text);
       t.wasCap = cap;
+      if (t.phrase) { t.tag = POS_TAG[t.entry.pos] || 'ADV'; return; }
 
       if (t.contr) {
         if (low === 'not') t.tag = 'NEG';
@@ -1044,7 +1105,7 @@
     const g = GRAMMARS[s.grammar] || GRAMMARS.en;
     const opts = { words: !!s.words && !!(window.GRAMMAR_WORDS || {})[g.code] };
     let html = '';
-    splitSentences(toks).forEach((sent, i) => {
+    splitSentences(toks).map(mergePhrases).forEach((sent, i) => {
       // the English sentence, kept for "tap to see the original"
       const orig = sent.map((t, j) => (t.type === 'br' ? '' : (j && t.sp ? ' ' : '') + t.text)).join('');
       tagSentence(sent);

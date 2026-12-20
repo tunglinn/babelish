@@ -2,6 +2,20 @@
 // Same line format as js/lexicon-1.js. Levels come from English word frequency (tools/fill-levels.js).
 window.STORY_LEX = window.STORY_LEX || {};
 window.STORY_LEX['2br02b'] = [
+// phrases and idioms
+"gas chamber|n|5|毒氣室/毒气室:dú qì shì|ガス室:ガスしつ|가스실|cámara de gas|chambre à gaz|Gaskammer|câmara de gás|газовая камера|गैस चैंबर:gais caiṃbar|غرفة غاز:ghurfat ghāz",
+"judgment day|n|5|審判日/审判日:shěn pàn rì|最後の審判:さいごのしんぱん|심판의 날|día del juicio|jour du Jugement|Jüngster Tag|dia do juízo|Судный день|क़यामत का दिन:qayāmat kā din|يوم القيامة:yawm al-qiyāma",
+"trench coat|n|5|風衣/风衣:fēng yī|トレンチコート|트렌치코트|gabardina|trench|Trenchcoat|sobretudo|тренч|बरसाती:barsātī|معطف مطر:miʿṭaf maṭar",
+"facial hair|n|5|鬍鬚/胡须:hú xū|ひげ|수염|vello facial|pilosité|Gesichtsbehaarung|pelos faciais|растительность на лице|चेहरे के बाल:cehre ke bāl|شعر الوجه:shaʿr al-wajh",
+"fine art|n|4|美術/美术:měi shù|美術:びじゅつ|미술|bellas artes|beaux-arts|bildende Kunst|belas-artes|изобразительное искусство|ललित कला:lalit kalā|الفنون الجميلة:al-funūn al-jamīla",
+"close relative|n|5|近親/近亲:jìn qīn|近親:きんしん|가까운 친척|pariente cercano|proche parent|naher Verwandter|parente próximo|близкий родственник|क़रीबी रिश्तेदार:qarībī riśtedār|قريب:qarīb",
+"good gravy|i|5|天哪:tiān na|とんでもない|세상에|cielos|ciel|du liebe Güte|nossa|батюшки|हे भगवान:he bhagvān|يا إلهي:yā ilāhī",
+"all righty|i|5|好嘞:hǎo lei|よーし|좋아|vale|d'accord|na gut|beleza|ладушки|ठीक है:ṭhīk hai|حسنا:ḥasanan",
+"set up,setting up,sets up|v|3|建立:jiàn lì|設置する:せっちする|세우다|instalar|installer|einrichten|instalar|устроить|स्थापित करना:sthāpit karnā|أنشأ:anshaʾa",
+"get off|v|3|離開/离开:lí kāi|去る:さる|떠나다|largarse de|quitter|verlassen|sair de|убраться с|छोड़ना:choṛnā|غادر:ghādara",
+"could do with|v|4|需要:xū yào|あってもいい|있으면 좋겠다|no le vendría mal|aurait bien besoin de|könnte gebrauchen|precisaria de|не помешало бы|ज़रूरत है:zarūrat hai|يحتاج:yaḥtāj",
+"toodle-oo|i|5|拜拜:bái bái|バイバイ|안녕|chao|salut|tschüss|tchau|пока-пока|टाटा:ṭāṭā|وداعا:wadāʿan",
+"good-by|i|2|!再見/再见:zài jiàn|!さようなら|!안녕|!adiós|!adieu|!tschüss|!tchau|!пока|अलविदा:alvidā|!مع السلامة:maʿa s-salāma",
 "able|a|2|能夠/能够:néng gòu|できる|할 수 있는|capaz|capable|fähig|capaz|способный|सक्षम:sakṣam|قادر:qādir",
 "accomplishment|n|5|成就:chéng jiù|業績:ぎょうせき|업적|logro|réalisation|Leistung|realização|достижение|उपलब्धि:uplabdhi|إنجاز:injāz",
 "adventure|n|3|冒險/冒险:mào xiǎn|冒険:ぼうけん|모험|aventura|aventure|Abenteuer|aventura|приключение|रोमांच:romāñc|مغامرة:mughāmara",

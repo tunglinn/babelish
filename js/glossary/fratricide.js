@@ -2,6 +2,10 @@
 // Same line format as js/lexicon-1.js. Levels come from English word frequency (tools/fill-levels.js).
 window.STORY_LEX = window.STORY_LEX || {};
 window.STORY_LEX.fratricide = [
+// phrases and idioms
+"take up one's place,took up one's place|v|5|就位:jiù wèi|位置につく:いちにつく|자리를 잡다|apostarse|se poster|Posten beziehen|postar-se|занять место|जगह लेना:jagah lenā|اتّخذ مكانه:ittakhadha makānah",
+"fight back,fighting back,fought back|v|4|強忍/强忍:qiáng rěn|こらえる|참다|contener|réprimer|niederkämpfen|conter|подавлять|दबाना:dabānā|كبت:kabata",
+"turn up,turned up|v|3|豎起/竖起:shù qǐ|立てる:たてる|세우다|subir|relever|hochschlagen|levantar|поднять|खड़ा करना:khaṛā karnā|رفع:rafaʿa",
 "already|r|2|已經/已经:yǐ jīng|もう|이미|ya|déjà|schon|já|уже|पहले ही:pahle hī|بالفعل:bil-fiʿl",
 "announce|v|4|宣告:xuān gào|告げる:つげる|알리다|anunciar|annoncer|ankündigen|anunciar|объявить|घोषणा करना:ghoṣaṇā karnā|أعلن:aʿlana",
 "bare|a|4|赤裸:chì luǒ|むき出しの:むきだしの|맨|desnudo|nu|nackt|nu|голый|नंगा:naṅgā|عار:ʿārin",
@@ -20,7 +24,7 @@ window.STORY_LEX.fratricide = [
 "damage|n|3|損傷/损伤:sǔn shāng|傷:きず|손상|daño|dégât|Schaden|dano|повреждение|नुकसान:nuksān|ضرر:ḍarar",
 "disappear|v|3|消失:xiāo shī|消える:きえる|사라지다|desaparecer|disparaître|verschwinden|desaparecer|исчезнуть|गायब होना:gāyab honā|اختفى:ikhtafā",
 "divide|v|4|分隔:fēn gé|分ける:わける|나누다|dividir|séparer|teilen|dividir|разделять|बाँटना:bāṃṭnā|فصل:faṣala",
-"dressing gown,gown|n|4|睡袍:shuì páo|ガウン|가운|bata|robe de chambre|Morgenrock|roupão|халат|चोगा:chogā|رداء:ridāʾ",
+"dressing gown,gown|n|5|睡袍:shuì páo|ガウン|가운|bata|robe de chambre|Morgenrock|roupão|халат|चोगा:chogā|رداء:ridāʾ",
 "draw,drew,drawn|v|3|拉:lā|引く:ひく|긋다|pasar|passer|ziehen|passar|провести|खींचना:khīṃcnā|سحب:saḥaba",
 "fateful|a|5|致命的:zhì mìng de|運命の:うんめいの|운명의|fatídico|fatal|verhängnisvoll|fatídico|роковой|घातक:ghātak|مشؤوم:mashʾūm",
 "fight|v|2|抵抗:dǐ kàng|こらえる|참다|contener|combattre|bekämpfen|conter|бороться|लड़ना:laṛnā|قاوم:qāwama",

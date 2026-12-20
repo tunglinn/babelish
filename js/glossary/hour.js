@@ -2,6 +2,13 @@
 // Same line format as js/lexicon-1.js. Levels come from English word frequency (tools/fill-levels.js).
 window.STORY_LEX = window.STORY_LEX || {};
 window.STORY_LEX.hour = [
+// phrases and idioms
+"elixir of life|n|5|長生不老藥/长生不老药:cháng shēng bù lǎo yào|命の霊薬:いのちのれいやく|생명의 묘약|elixir de la vida|élixir de vie|Lebenselixier|elixir da vida|эликсир жизни|अमृत:amṛt|إكسير الحياة:iksīr al-ḥayāh",
+"as gently as possible|r|5|盡量委婉/尽量委婉:jǐn liàng wěi wǎn|できるだけ優しく:できるだけやさしく|최대한 조심스럽게|con la mayor delicadeza|aussi doucement que possible|so schonend wie möglich|com a maior delicadeza|как можно мягче|जितना हो सके नरमी से:jitnā ho sake narmī se|بأرقّ طريقة ممكنة:bi-araqq ṭarīqa mumkina",
+"run riot,running riot,ran riot|v|5|恣意奔放:zì yì bēn fàng|暴走する:ぼうそうする|날뛰다|desbocarse|se déchaîner|ausufern|correr solta|разгуляться|बेलगाम दौड़ना:belgām dauṛnā|جمح:jamaḥa",
+"cry one's wares,crying one's wares,cried one's wares|v|5|叫賣/叫卖:jiào mài|呼び売りする:よびうりする|물건을 외치다|pregonar|crier sa marchandise|ausrufen|apregoar|расхваливать товар|फेरी लगाना:pherī lagānā|نادى على بضاعته:nādā ʿalā biḍāʿatih",
+"cried itself to sleep,cry itself to sleep|v|5|哭著睡著/哭着睡着:kū zhe shuì zháo|泣き寝入りする:なきねいりする|울다 잠들다|dormirse llorando|s'endormir en pleurant|sich in den Schlaf weinen|adormecer chorando|заснуть в слезах|रोते-रोते सो जाना:rote-rote so jānā|نام باكيا:nāma bākiyan",
+"spent itself,spend itself|v|5|平息:píng xī|収まる:おさまる|가라앉다|amainar|s'apaiser|sich legen|amainar|утихнуть|थम जाना:tham jānā|هدأ:hadaʾa",
 "abandon|v|4|放任:fàng rèn|身を任せる:みをまかせる|내맡기다|abandonarse|s'abandonner|sich hingeben|entregar-se|отдаться|समर्पण करना:samarpaṇ karnā|استسلم:istaslama",
 "abandonment|n|5|放縱/放纵:fàng zòng|激情:げきじょう|격정|desenfreno|abandon|Hingabe|abandono|самозабвение|उन्माद:unmād|انطلاق:inṭilāq",
 "above|r|2|上面:shàng miàn|上に:うえに|위에|encima|au-dessus|darüber|acima|сверху|ऊपर:ūpar|فوق:fawqa",
