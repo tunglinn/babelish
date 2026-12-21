@@ -403,5 +403,93 @@ window.STORIES = [
     "「謝謝您，先生，」女招待說。「您的城市感謝您；您的國家感謝您；您的星球感謝您。但最深的感謝，來自未來的世世代代。」"
    ]
   }
+ },
+ {
+  "id": "slowzone",
+  "title": {
+   "en": "Thirty Kilometers an Hour",
+   "zh": "時速三十公里"
+  },
+  "author": {
+   "en": "Written for Babelish",
+   "zh": "為 Babelish 撰寫"
+  },
+  "year": 2026,
+  "note": {
+   "en": "Taipei's school slow zones: their history, and the problems that remain. Based on reporting by The Reporter (報導者), Liberty Times, Storm Media, Taipei Times and China Times.",
+   "zh": "臺北市學校慢行區的歷史與尚待解決的問題。資料來自《報導者》、《自由時報》、《風傳媒》、《台北時報》與《中國時報》的報導。"
+  },
+  "text": {
+   "en": [
+    "## The idea",
+    "A school slow zone is an area around a school where vehicles must drive at 30 kilometers an hour or less. The number comes from crash research. At 30 kilometers an hour, a driver can stop in a short distance, and a person who is hit usually survives. At 50 kilometers an hour, the chance of death is much higher. In Taiwan, the 30 kilometer limit near schools has existed for many years, but mostly as advice to local governments rather than as a national rule.",
+    "Taipei has worked on the streets around its schools since 2009, through three kinds of change: more space for walking, lower speed limits, and new signs and road markings.",
+    "## Walls and walkways, 2009 to 2014",
+    "In 2009, the Taipei City education department started a program to build school walkways. Schools that joined moved their walls back by 3.64 meters, and at least seventy percent of each new wall had to be see-through. The space between the old and new wall line became a path for students. By 2014, the city had spent 380 million Taiwan dollars, and 83 schools had built 15.6 kilometers of walkways.",
+    "The program raised one concern. After a man entered a primary school and held a boy hostage, the question arose whether lower walls made schools less safe. The education director said that a determined intruder can always get in, that children should not be kept behind high walls, and that cameras near the schools were linked to the local police station.",
+    "## School lanes, 2011 to 2023",
+    "Taipei's main tool for the small streets next to schools is the school lane. A school lane is a narrow street beside a school where the city limits cars and gives space to people on foot. It combines several rules: a speed limit of 30 kilometers an hour, no parking, a walking space painted on the road, and, in some lanes, no cars at all at the start and end of the school day.",
+    "The city added these rules in steps. In 2011, it tested the 30 kilometer limit on lanes near two elementary schools, Wuxing and Zhongxiao. In 2012, it added the other rules at about seventy elementary schools: parking was banned on nearby lanes narrower than eight meters, and walking spaces were painted on the road. In 2023, news reports counted 50 of the city's 154 elementary schools with a complete school lane.",
+    "## A national law, 2022 to 2024",
+    "In late 2022, a travel article on CNN described Taiwan as a \"living hell for pedestrians.\" The phrase was widely repeated in Taiwan. In August 2023, thousands of people marched in Taipei to call for safer streets. In April 2024, the Legislative Yuan passed a new pedestrian safety law, and its rules took effect in October of that year. Local governments can now create pedestrian-friendly zones with a limit of 30 kilometers an hour and pedestrian-priority zones with a limit of 20, and schools are among the places named for these zones. A driver who speeds in a priority zone can be fined up to 36,000 Taiwan dollars.",
+    "## Signs and markings, 2024",
+    "For decades, the main sign near Taiwanese schools was the red warning triangle that asks drivers to watch for children. Before the national rules changed, Taipei already used fluorescent yellow signs near some schools, because they are easier to see in the early morning and at dusk.",
+    "On July 22, 2024, the national government changed the rules for road signs and markings. The new rules created a standard sign for the start and end of a school zone. It is a fluorescent yellow square with black letters, a symbol of a child or a walking person, and the speed limit. A small plate below it can give the school hours. The rules also created a matching yellow road marking, painted across the lane where the zone begins. According to the government's notes, the yellow design followed practice in the United States and in Taipei. The same change allowed visual speed markings, which make a lane look narrower, and colored paving on crosswalks.",
+    "In December 2024, Hsinchu County painted large red boxes with the words \"school zone\" and \"speed limit 30\" on the roads near several schools in Zhubei. Local news described them as the first red school-zone markings in Taiwan. Some riders said they did not understand them at first.",
+    "## Minquan Elementary School, 2024 to 2025",
+    "Taipei chose Minquan Elementary School in Songshan District as its first school-zone model. The zone was completed in December 2024. It covers the area between Section 4 of Minquan East Road, Xinzhong Street, Fujin Street and Sanmin Road, and it has its own signs. The speed limit near the school was lowered from 50 to 30 kilometers an hour. The city built refuge islands in the middle of the road, moved crosswalks back from the corners, leveled the sidewalks and painted the crosswalks in color. During the busiest school hours, the traffic lights give pedestrians a phase of their own.",
+    "In September 2025, the news site Storm Media reported that 91.7 percent of parents said they were highly satisfied with the changes. More than twenty percent of students and parents said they were now willing to walk to school.",
+    "In the same month as the Minquan zone, December 2024, Taipei opened its first pedestrian-priority zone, on a lane off Jiaxing Street in Xinyi District. The limit there is 20 kilometers an hour, horns are banned, and the city added signs, painted entrances and speed bumps.",
+    "## The Reporter's investigation, 2026",
+    "In October 2026, the independent news site The Reporter, known in Chinese as Baodaozhe, published a series on school zones across Taiwan. Its data team used open map data to study the roads around 3,396 elementary and junior high schools. Child safety groups, led by the Chiuan Foundation, also checked 22 schools in person.",
+    "The series reported that about 26,000 students are involved in crashes with injuries or deaths each year. Within 150 meters of a school, fewer than sixty percent of roads had a limit of 30 kilometers an hour or less, and 68 percent had no sidewalk. Of the 22 schools checked on foot, two came close to a passing score, and the rest failed.",
+    "At the end of 2023, the Ministry of Transportation had published a guideline that recommends a 150 meter zone around each school with a limit of 30 kilometers an hour. The Reporter noted that the guideline is not binding, and that each local government decides whether to follow it. A traffic official in Tainan told the reporters that the 30 kilometer limit was \"only a suggestion.\"",
+    "## Why zones stall",
+    "The Reporter described several reasons why school zones are slow to build. Zones are often drawn around the school block only, while many crashes happen on the routes students use to reach the school. At one school in New Taipei, the reporters counted seven crashes involving children on one walking route in six years, compared with two at the school gate. That route was outside the zone. Some residents oppose new sidewalks or the loss of parking. Funding and planning come from national agencies, but local governments do the work, and schools rarely have traffic experts. The law punishes drivers who break it, but it has no penalty for a city that does not build a zone.",
+    "Since 2022, the national government has set aside 45 billion Taiwan dollars for safer streets, with a target of 715 school projects by the end of 2027. At the time of the series, about 160 had been completed or approved.",
+    "## The Korean comparison",
+    "The series compared Taiwan with South Korea. In 2019, after a nine-year-old boy was killed near his school, Korea passed a law for child protection zones of up to 300 meters around schools, with a limit of 30 kilometers an hour, speed cameras and higher fines. By 2022, about 99 percent of Korean elementary schools had such a zone. In 2021, Taiwan had 12.6 road deaths per 100,000 people, and Korea had 5.6. In 2025, the Legislative Yuan's research bureau recommended making school zones and the 30 kilometer limit part of the law. As of the series, this had not happened.",
+    "## Taipei in the data",
+    "In The Reporter's data, Taipei had the lowest rate of crashes involving children among Taiwan's six largest cities, about 2.1 children under fifteen per thousand each year. Tainan had the highest, at 8.5. Taipei was also the only city with a complete survey of its road widths, and with Keelung it was an exception to the low sidewalk numbers found elsewhere.",
+    "The reporters also found problems in Taipei. At Minquan Elementary, motorcycle parking spaces are marked within ten meters of the intersection with Lane 166 of Sanmin Road, where the school zone begins. Traffic law had allowed road authorities to mark parking spaces near an intersection if they judged it safe. A 2025 change removed this option inside school zones. The law punishes drivers, not governments, and the legislator who led the change said it can only be enforced through government oversight. The Reporter did not say why the spaces remain, and the article does not include a response from the city. Across the city, about 54 percent of crossings within twenty meters of a school had no obstacle blocking the view between drivers and pedestrians.",
+    "## The 2026 election",
+    "School zones also came up in the 2026 race for mayor of Taipei. Puma Shen, the Democratic Progressive Party candidate, proposed making the national guideline the city's standard, choosing streets by crash data instead of by the number of complaints, and giving every elementary school a zone within eight years. On November 28, 2026, the incumbent mayor, Chiang Wan-an of the Kuomintang, was re-elected with 53.7 percent of the vote. Shen received 45.7 percent."
+   ],
+   "zh": [
+    "## 構想",
+    "學校慢行區是指學校周邊、車輛時速必須在 30 公里以下的區域。這個數字來自車禍研究。時速 30 公里時，駕駛人能在短距離內停車，被撞的人通常能存活；時速 50 公里時，死亡的機率則高出許多。在台灣，學校周邊速限 30 公里的做法已存在多年，但大多是給地方政府的建議，而不是全國性的規定。",
+    "臺北市自 2009 年起改善學校周邊的街道，主要有三類改變：更多步行空間、更低的速限，以及新的標誌與標線。",
+    "## 圍牆與步道，2009 至 2014 年",
+    "2009 年，臺北市教育局推動通學步道計畫。參與的學校把圍牆向後退縮 3.64 公尺，新圍牆的透空率至少要達七成，新舊圍牆線之間的空間便成為學生的步道。到了 2014 年，市府共投入 3 億 8,000 萬元，83 所學校完成了 1.56 萬公尺的通學步道。",
+    "這項計畫也引起一項疑慮。一名男子闖入國小、挾持一名男童後，外界出現了圍牆降低是否會讓學校較不安全的疑問。教育局長表示，有心闖入的人總是進得來，孩子不該被關在高牆後面，而且學校附近的監視器已與當地派出所連線。",
+    "## 通學巷，2011 至 2023 年",
+    "臺北市處理學校旁小巷的主要工具是通學巷。通學巷是學校旁的窄巷，市府在這裡限制車輛，把空間還給行人。它結合了幾項規定：速限 30 公里、禁止停車、在路面畫出步行空間，部分巷道在上學和放學時段完全禁止車輛進入。",
+    "市府分階段加入這些規定。2011 年，市府在吳興與忠孝兩所國小附近的巷道試辦 30 公里速限。2012 年，約七十所國小加上其他規定：周邊寬度不到 8 公尺的巷道禁止停車，並在路面畫設步行空間。2023 年的新聞報導指出，全市 154 所國小中，有 50 所設有完整的通學巷。",
+    "## 全國性法律，2022 至 2024 年",
+    "2022 年底，CNN 一篇旅遊文章形容台灣是「行人地獄」，這個說法在台灣被廣為引用。2023 年 8 月，數千人在臺北街頭遊行，要求更安全的道路。2024 年 4 月，立法院通過新的行人安全法律，相關規則於同年 10 月施行。地方政府現在可以劃設速限 30 公里的行人友善區，以及速限 20 公里的行人優先區，學校也是法規列出的地點之一。駕駛人在行人優先區超速，最高可罰 3 萬 6,000 元。",
+    "## 標誌與標線，2024 年",
+    "數十年來，學校附近最主要的標誌，是提醒駕駛人當心兒童的紅色三角形警告標誌。在全國規定修改之前，臺北市已在部分學校附近使用螢光黃色標誌，因為這種顏色在清晨和黃昏時比較醒目。",
+    "2024 年 7 月 22 日，中央修正道路標誌與標線的規定，新增通學區起點與終點的標準標誌：螢光黃底的方形牌面，配上黑色文字、兒童或行人圖案，以及速限。下方可加掛附牌，註明上下學時段。新規定也新增相配的黃色標線，畫在通學區起點的車道上。根據修法說明，這種黃色設計參考了美國與臺北市的做法。同一次修法也開放設置讓車道看起來較窄的視覺化減速標線，以及行人穿越道彩色鋪面。",
+    "2024 年 12 月，新竹縣在竹北數所學校附近的路面，畫上寫著「通學區」與「速限30」的大型紅框。地方新聞稱之為全國第一個紅色通學區標線，也有騎士表示一開始看不懂。",
+    "## 民權國小，2024 至 2025 年",
+    "臺北市選定松山區民權國小作為第一所通學區示範學校，通學區於 2024 年 12 月完成，範圍在民權東路四段、新中街、富錦街與三民路之間，並設有專屬標誌。學校附近的速限從 50 公里降為 30 公里。市府在道路中央設置行人庇護島，把行人穿越道從路口往後退縮，整平人行道，並為行人穿越道上色。在上下學最繁忙的時段，號誌會給行人專用的通行時相。",
+    "2025 年 9 月，《風傳媒》報導，91.7% 的家長表示對這些改變高度滿意，超過兩成的學生與家長表示現在願意步行上學。",
+    "與民權國小通學區同月，也就是 2024 年 12 月，臺北市在信義區嘉興街旁的巷弄啟用第一個行人優先區。那裡速限 20 公里、禁止鳴按喇叭，市府也增設了標誌、彩繪入口和減速丘。",
+    "## 《報導者》的調查，2026 年",
+    "2026 年 10 月，獨立媒體《報導者》刊出一系列關於全台通學區的報導。資料團隊利用開放圖資，分析 3,396 所國中小周邊的道路。以靖娟基金會為首的兒童安全團體，也實地檢核了 22 所學校。",
+    "系列報導指出，每年約有 2.6 萬名學生涉入有人傷亡的交通事故。在學校周邊 150 公尺內，速限在 30 公里以下的道路不到六成，68% 的道路沒有人行道。實地檢核的 22 所學校中，只有兩所接近及格，其餘都不及格。",
+    "交通部在 2023 年底發布指引，建議每所學校劃設 150 公尺的通學區，速限 30 公里。《報導者》指出，這份指引沒有強制力，是否採用由各地方政府決定。一名臺南市交通官員對記者表示，30 公里速限「只是建議」。",
+    "## 通學區為何停滯",
+    "《報導者》歸納出通學區推動緩慢的幾個原因。通學區常常只劃在學校所在的街廓，但許多事故發生在學生上學的路線上。在新北市一所學校，記者發現六年內有七起涉及兒童的事故發生在同一條通學路線上，校門口則只有兩起，而那條路線並不在通學區內。有些居民反對新設人行道或失去停車位。經費與計畫來自中央機關，但施工由地方政府負責，學校也很少有交通專業人員。法律處罰違規的駕駛人，卻沒有處罰不劃設通學區的城市。",
+    "自 2022 年起，中央政府已編列 450 億元改善道路安全，目標是在 2027 年底前完成 715 件學校改善工程。系列報導刊出時，約有 160 件已完成或核定。",
+    "## 與韓國的比較",
+    "系列報導也把台灣與南韓相比。2019 年，一名九歲男童在學校附近被撞身亡後，韓國通過法律，在學校周邊最遠 300 公尺內劃設兒童保護區，速限 30 公里，並設置測速照相、加重罰款。到了 2022 年，約 99% 的韓國國小都設有保護區。2021 年，台灣每 10 萬人有 12.6 人死於交通事故，韓國則是 5.6 人。2025 年，立法院法制局建議將通學區與 30 公里速限入法，但截至系列報導刊出時仍未實現。",
+    "## 數據中的臺北",
+    "在《報導者》的數據中，臺北市是六都中兒童交通事故比率最低的城市，每年每千名 15 歲以下兒童約 2.1 人，最高的臺南市則是 8.5 人。臺北市也是唯一完成道路寬度完整調查的城市，並與基隆市同為其他縣市人行道普遍不足的例外。",
+    "記者也在臺北發現問題。在民權國小，通學區起點的三民路166巷路口，交岔路口 10 公尺內仍劃有機車停車格。過去交通法規允許道路主管機關在判斷安全無虞時，於路口附近劃設停車格；2025 年的修法取消了通學區內的這項例外。但法律處罰的是駕駛人，而不是政府，推動修法的立委也表示，只能透過行政督導來落實。《報導者》沒有說明停車格為何仍在，報導中也沒有市府的回應。就全市而言，學校周邊 20 公尺內的路口，約有 54% 沒有障礙物遮蔽駕駛人與行人之間的視線。",
+    "## 2026 年選舉",
+    "通學區也成為 2026 年臺北市長選戰的議題。民進黨候選人沈伯洋提出，以中央指引作為臺北市的標準，依事故數據而非陳情數量決定改善路段，並在八年內讓每所國小都有通學區。2026 年 11 月 28 日，國民黨籍現任市長蔣萬安以 53.7% 的得票率連任，沈伯洋得票 45.7%。"
+   ]
+  }
  }
 ];
