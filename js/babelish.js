@@ -961,6 +961,9 @@
     return h;
   }
 
+  // A word goes to the language where it best fits your level: basic words to the languages you are
+  // learning, hard words to the ones you read well. Weight by how far your level is above the word's.
+  const FIT_WEIGHT = [12, 6, 3, 2, 1];
   function chooseLang(entry, levels) {
     const cands = [];
     for (const L of ORDER) {
@@ -968,7 +971,7 @@
       const lv = levels[L] || 0;
       if (!form || !lv) continue;
       const need = form.famous ? 1 : entry.lvl;
-      if (lv >= need) cands.push([L, lv - need + 1]);
+      if (lv >= need) cands.push([L, FIT_WEIGHT[Math.min(lv - need, FIT_WEIGHT.length - 1)]]);
     }
     if (!cands.length) return null;
     const total = cands.reduce((s, c) => s + c[1], 0);
