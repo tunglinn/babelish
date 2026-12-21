@@ -1104,6 +1104,9 @@
 
   function renderParagraph(text, s, stats) {
     if (/^(\*\s*){3}$/.test(text.trim())) return '<p class="break">* * *</p>';
+    // "## Title" is a section heading
+    const heading = text.startsWith('## ');
+    if (heading) text = text.slice(3);
     const toks = tokenize(text);
     const g = GRAMMARS[s.grammar] || GRAMMARS.en;
     const opts = { words: !!s.words && !!(window.GRAMMAR_WORDS || {})[g.code] };
@@ -1119,6 +1122,7 @@
       if (i && sent[0].sp) html += ' ';
       html += `<span class="s">${renderTokens(moved, s, stats)}</span><span class="orig" lang="en" hidden>${esc(orig)}</span>`;
     });
+    if (heading) return `<h3>${html}</h3>`;
     const cls = text.includes('\n') ? ' class="verse"' : '';
     return `<p${cls}>${html}</p>`;
   }

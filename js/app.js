@@ -137,6 +137,7 @@
       text.replaceChildren(...paras.map((p) => {
         const el = document.createElement('p');
         if (/^(\*\s*){3}$/.test(p.trim())) { el.className = 'break'; el.textContent = '* * *'; return el; }
+        if (p.startsWith('## ')) { const h = document.createElement('h3'); h.textContent = p.slice(3); return h; }
         if (p.includes('\n')) el.className = 'verse';
         el.textContent = p;
         return el;
